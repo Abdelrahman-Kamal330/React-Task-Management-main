@@ -1,5 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react';
-import App from '../App';
+import App from '../../App';
 
 const goTo = (path: string) => {
   window.history.pushState({}, '', path);

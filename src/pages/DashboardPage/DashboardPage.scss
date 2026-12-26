@@ -1,0 +1,196 @@
+@use '../../styles/variables' as *;
+
+// Page
+.dashboard {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+
+  h1 {
+    margin: 0 0 20px;
+  }
+
+  button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: $radius;
+    background: $primary;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary-dark;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-secondary {
+    border: 1.5px solid $input-border;
+    background: transparent;
+    color: $text;
+
+    &:hover {
+      background: $bg;
+    }
+  }
+
+  .btn-danger {
+    background: $error;
+
+    &:hover {
+      background: $error-dark;
+    }
+  }
+}
+
+// Stats cards
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 16px;
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  p {
+    margin: 0;
+    color: $muted;
+    font-weight: 600;
+  }
+
+  h2 {
+    margin: 6px 0 0;
+    font-size: 28px;
+    color: $primary;
+  }
+}
+
+// Project form
+.project-form {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  input,
+  textarea {
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    border: 1.5px solid $input-border;
+    border-radius: $radius;
+    background: #fafbfc;
+    font-size: 14px;
+    color: $text;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      background: $card;
+    }
+  }
+
+  textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-error,
+.dashboard-error p {
+  margin: 0 0 12px;
+  color: $error;
+  font-weight: 600;
+}
+
+// Project cards
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  padding: 18px;
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  a {
+    font-size: 18px;
+    font-weight: 700;
+    color: $primary;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  > p {
+    margin: 6px 0 14px;
+    color: $muted;
+  }
+}
+
+.project-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+// Progress bar
+.progress-bar {
+  height: 8px;
+  background: $border;
+  border-radius: $radius;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: $success;
+}
+
+.progress-text {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: $muted;
+}
+
+// Mobile
+@media (max-width: 600px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
