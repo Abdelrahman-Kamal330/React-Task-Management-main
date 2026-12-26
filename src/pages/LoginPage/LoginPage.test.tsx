@@ -75,6 +75,6 @@ describe('LoginPage', () => {
     saveTestUser();
     render(<App />);
 
-    expect(screen.getByText('Dashboard')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeTruthy();
   });
 });

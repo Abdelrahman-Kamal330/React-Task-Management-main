@@ -5,10 +5,12 @@
   max-width: 1000px;
   margin: 0 auto;
   padding: 24px 16px;
+}
 
-  h1 {
-    margin: 0 0 20px;
-  }
+.dashboard-top {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 16px;
 }
 
 // Stats cards
@@ -20,22 +22,40 @@
 }
 
 .stat-card {
-  padding: 16px;
-  background: $card;
-  border: 1px solid $border;
-  border-radius: $radius;
+  padding: 18px;
+  border-radius: 12px;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 
   p {
     margin: 0;
-    color: $muted;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    opacity: 0.85;
   }
 
   h2 {
-    margin: 6px 0 0;
-    font-size: 28px;
-    color: $primary;
+    margin: 8px 0 0;
+    font-size: 30px;
   }
+}
+
+// Each stats card gets its own color by its position
+.stat-card:nth-child(1) {
+  background: $gradient-purple;
+}
+
+.stat-card:nth-child(2) {
+  background: $gradient-blue;
+}
+
+.stat-card:nth-child(3) {
+  background: $gradient-green;
+}
+
+.stat-card:nth-child(4) {
+  background: $gradient-orange;
 }
 
 // Project form
@@ -81,15 +101,40 @@
 .project-card {
   display: flex;
   flex-direction: column;
-  padding: 18px;
   background: $card;
-  border: 1px solid $border;
-  border-radius: $radius;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.project-card-top {
+  display: flex;
+  align-items: center;
+  height: 72px;
+  padding: 0 18px;
+}
+
+.project-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.project-card-body {
+  padding: 16px 18px 18px;
 
   a {
     font-size: 18px;
     font-weight: 700;
-    color: $primary;
+    color: $text;
     text-decoration: none;
 
     &:hover {
@@ -100,6 +145,35 @@
   > p {
     margin: 6px 0 14px;
     color: $muted;
+  }
+}
+
+// Each project card gets a color by its position (1, 2, 3, 4, then again)
+.project-card:nth-child(4n + 1) {
+  .project-card-top,
+  .progress-fill {
+    background: $gradient-purple;
+  }
+}
+
+.project-card:nth-child(4n + 2) {
+  .project-card-top,
+  .progress-fill {
+    background: $gradient-blue;
+  }
+}
+
+.project-card:nth-child(4n + 3) {
+  .project-card-top,
+  .progress-fill {
+    background: $gradient-green;
+  }
+}
+
+.project-card:nth-child(4n + 4) {
+  .project-card-top,
+  .progress-fill {
+    background: $gradient-orange;
   }
 }
 

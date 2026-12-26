@@ -9,6 +9,7 @@ import {
   Project,
 } from '../../api/api';
 import Header from '../../components/Header/Header';
+import Sidebar from '../../components/Sidebar/Sidebar';
 
 const DashboardPage = () => {
   const { user } = useAuth();
@@ -22,6 +23,7 @@ const DashboardPage = () => {
   const [formError, setFormError] = useState('');
   const [saving, setSaving] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [showForm, setShowForm] = useState(false);
 
   const loadProjects = async () => {
     setLoading(true);
@@ -70,6 +72,7 @@ const DashboardPage = () => {
 
       setName('');
       setDescription('');
+      setShowForm(false);
     } catch (err) {
       setFormError('Could not save the project. Please try again.');
     }
@@ -77,18 +80,28 @@ const DashboardPage = () => {
     setSaving(false);
   };
 
+  const openNewForm = () => {
+    setEditingId(null);
+    setName('');
+    setDescription('');
+    setFormError('');
+    setShowForm(true);
+  };
+
   const startEdit = (project: Project) => {
     setEditingId(project.id);
     setName(project.name);
     setDescription(project.description);
     setFormError('');
+    setShowForm(true);
   };
 
-  const cancelEdit = () => {
+  const closeForm = () => {
     setEditingId(null);
     setName('');
     setDescription('');
     setFormError('');
+    setShowForm(false);
   };
 
   const handleDelete = async (id: string) => {
@@ -97,7 +110,7 @@ const DashboardPage = () => {
     }
 
     if (editingId === id) {
-      cancelEdit();
+      closeForm();
     }
 
     const oldProjects = projects;
@@ -128,109 +141,121 @@ const DashboardPage = () => {
   const submitText = editingId ? 'Save changes' : 'Add project';
 
   return (
-    <>
-      <Header />
+    <div className="layout">
+      <Sidebar projects={projects} onNewProject={openNewForm} />
 
-      <main className="dashboard">
-        <h1>Dashboard</h1>
+      <div className="layout-content">
+        <Header title="Dashboard" />
 
-        {!loading && !error && (
-          <div className="stats">
-            <div className="stat-card">
-              <p>Projects</p>
-              <h2>{projects.length}</h2>
-            </div>
-            <div className="stat-card">
-              <p>Tasks</p>
-              <h2>{totalTasks}</h2>
-            </div>
-            <div className="stat-card">
-              <p>Completed</p>
-              <h2>{doneTasks}</h2>
-            </div>
-            <div className="stat-card">
-              <p>Progress</p>
-              <h2>{progress}%</h2>
-            </div>
+        <main className="dashboard">
+          <div className="dashboard-top">
+            <button onClick={openNewForm}>+ New Project</button>
           </div>
-        )}
 
-        <form className="project-form" onSubmit={handleSubmit}>
-          <h2>{editingId ? 'Edit project' : 'New project'}</h2>
-
-          <label htmlFor="project-name">Name</label>
-          <input
-            id="project-name"
-            type="text"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
-
-          <label htmlFor="project-description">Description</label>
-          <textarea
-            id="project-description"
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-          />
-
-          {formError && <p className="form-error">{formError}</p>}
-
-          <div className="form-actions">
-            <button type="submit" disabled={saving}>
-              {saving ? 'Saving...' : submitText}
-            </button>
-
-            {editingId && (
-              <button type="button" className="btn-secondary" onClick={cancelEdit}>
-                Cancel
-              </button>
-            )}
-          </div>
-        </form>
-
-        {loading && <p>Loading...</p>}
-
-        {error && (
-          <div className="dashboard-error">
-            <p>{error}</p>
-            <button onClick={loadProjects}>Retry</button>
-          </div>
-        )}
-
-        {!loading && !error && projects.length === 0 && <p>No projects yet</p>}
-
-        <div className="project-list">
-          {projects.map((project) => {
-            const total = project.task_count || 0;
-            const done = project.done_count || 0;
-            const percent = total === 0 ? 0 : Math.round((done / total) * 100);
-
-            return (
-              <div key={project.id} className="project-card">
-                <Link to={`/project/${project.id}`}>{project.name}</Link>
-                <p>{project.description}</p>
-
-                <div className="progress-bar">
-                  <div className="progress-fill" style={{ width: `${percent}%` }}></div>
-                </div>
-                <p className="progress-text">
-                  {done} / {total} tasks done ({percent}%)
-                </p>
-
-                <div className="project-actions">
-                  <button className="btn-secondary" onClick={() => startEdit(project)}>
-                    Edit
-                  </button>
-                  <button className="btn-danger" onClick={() => handleDelete(project.id)}>
-                    Delete
-                  </button>
-                </div>
+          {!loading && !error && (
+            <div className="stats">
+              <div className="stat-card">
+                <p>Projects</p>
+                <h2>{projects.length}</h2>
               </div>
-            );
-          })}
-        </div>
-      </main>
-    </>
+              <div className="stat-card">
+                <p>Tasks</p>
+                <h2>{totalTasks}</h2>
+              </div>
+              <div className="stat-card">
+                <p>Completed</p>
+                <h2>{doneTasks}</h2>
+              </div>
+              <div className="stat-card">
+                <p>Progress</p>
+                <h2>{progress}%</h2>
+              </div>
+            </div>
+          )}
+
+          {showForm && (
+            <form className="project-form" onSubmit={handleSubmit}>
+              <h2>{editingId ? 'Edit project' : 'New project'}</h2>
+
+              <label htmlFor="project-name">Name</label>
+              <input
+                id="project-name"
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+
+              <label htmlFor="project-description">Description</label>
+              <textarea
+                id="project-description"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+              />
+
+              {formError && <p className="form-error">{formError}</p>}
+
+              <div className="form-actions">
+                <button type="submit" disabled={saving}>
+                  {saving ? 'Saving...' : submitText}
+                </button>
+
+                <button type="button" className="btn-secondary" onClick={closeForm}>
+                  Cancel
+                </button>
+              </div>
+            </form>
+          )}
+
+          {loading && <p>Loading...</p>}
+
+          {error && (
+            <div className="dashboard-error">
+              <p>{error}</p>
+              <button onClick={loadProjects}>Retry</button>
+            </div>
+          )}
+
+          {!loading && !error && projects.length === 0 && <p>No projects yet</p>}
+
+          <div className="project-list">
+            {projects.map((project) => {
+              const total = project.task_count || 0;
+              const done = project.done_count || 0;
+              const percent = total === 0 ? 0 : Math.round((done / total) * 100);
+
+              return (
+                <div key={project.id} className="project-card">
+                  <div className="project-card-top">
+                    <span className="project-initial">{project.name[0]}</span>
+                  </div>
+
+                  <div className="project-card-body">
+                    <Link to={`/project/${project.id}`}>{project.name}</Link>
+                    <p>{project.description}</p>
+
+                    <div className="progress-bar">
+                      <div className="progress-fill" style={{ width: `${percent}%` }}></div>
+                    </div>
+                    <p className="progress-text">
+                      {percent}% completed · {total} {total === 1 ? 'task' : 'tasks'}
+                    </p>
+
+                    <div className="project-actions">
+                      <button className="btn-secondary" onClick={() => startEdit(project)}>
+                        Edit
+                      </button>
+                      <button className="btn-danger" onClick={() => handleDelete(project.id)}>
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </main>
+      </div>
+    </div>
   );
 };
 

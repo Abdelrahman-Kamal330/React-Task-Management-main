@@ -33,7 +33,7 @@ describe('ProjectPage', () => {
   test('shows the project and its tasks in the right columns', async () => {
     render(<App />);
 
-    expect(await screen.findByText('TaskFlow App')).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'TaskFlow App' })).toBeTruthy();
     expect(screen.getByText('To Do (1)')).toBeTruthy();
     expect(screen.getByText('In Progress (2)')).toBeTruthy();
     expect(screen.getByText('Done (2)')).toBeTruthy();
@@ -43,7 +43,7 @@ describe('ProjectPage', () => {
   test('searches tasks by title', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getByPlaceholderText('Search tasks...'), {
       target: { value: 'unit' },
     });
@@ -55,7 +55,7 @@ describe('ProjectPage', () => {
   test('searches tasks by description and assignee', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     const searchInput = screen.getByPlaceholderText('Search tasks...');
 
     fireEvent.change(searchInput, { target: { value: 'msw' } });
@@ -70,7 +70,7 @@ describe('ProjectPage', () => {
   test('filters tasks by priority', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getByDisplayValue('All priorities'), { target: { value: 'high' } });
 
     expect(screen.getByText('To Do (0)')).toBeTruthy();
@@ -81,7 +81,7 @@ describe('ProjectPage', () => {
   test('filters tasks by assignee', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getByDisplayValue('All assignees'), {
       target: { value: 'Test User' },
     });
@@ -94,7 +94,7 @@ describe('ProjectPage', () => {
   test('Clear filters shows all the tasks again', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getByDisplayValue('All priorities'), { target: { value: 'high' } });
     fireEvent.click(screen.getByText('Clear filters'));
 
@@ -105,7 +105,7 @@ describe('ProjectPage', () => {
   test('shows an error when the task title is empty', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.click(screen.getByText('Add task'));
 
     expect(screen.getByText('Task title is required')).toBeTruthy();
@@ -114,7 +114,7 @@ describe('ProjectPage', () => {
   test('adds a new task', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'New test task' } });
     fireEvent.click(screen.getByText('Add task'));
 
@@ -125,7 +125,7 @@ describe('ProjectPage', () => {
   test('changes the status of a task', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.change(screen.getAllByDisplayValue('In Progress')[0], {
       target: { value: 'done' },
     });
@@ -137,7 +137,7 @@ describe('ProjectPage', () => {
   test('edits a task', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findByRole('heading', { name: 'TaskFlow App' });
     fireEvent.click(screen.getAllByText('Edit')[0]);
 
     const titleInput = screen.getByLabelText('Title') as HTMLInputElement;

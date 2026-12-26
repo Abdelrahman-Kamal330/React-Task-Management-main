@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import {
   fetchProject,
+  fetchProjects,
   createTask,
   updateTask,
   deleteTask,
@@ -12,6 +13,7 @@ import {
   TaskStatus,
 } from '../../api/api';
 import Header from '../../components/Header/Header';
+import Sidebar from '../../components/Sidebar/Sidebar';
 import TaskCard from '../../components/TaskCard/TaskCard';
 import TaskForm from '../../components/TaskForm/TaskForm';
 
@@ -26,6 +28,7 @@ const ProjectPage = () => {
   const { id } = useParams();
 
   const [project, setProject] = useState<Project | null>(null);
+  const [sidebarProjects, setSidebarProjects] = useState<Project[]>([]);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -42,8 +45,11 @@ const ProjectPage = () => {
 
     try {
       const data = await fetchProject(id as string);
+      const projectsList = await fetchProjects();
+
       setProject(data);
       setTasks(data.tasks);
+      setSidebarProjects(projectsList);
     } catch (err) {
       setError('Could not load the project. Please try again.');
     }
@@ -53,7 +59,7 @@ const ProjectPage = () => {
 
   useEffect(() => {
     loadProject();
-  }, []);
+  }, [id]);
 
   const handleSaveTask = async (data: CreateTaskData) => {
     if (editingTask) {
@@ -132,94 +138,98 @@ const ProjectPage = () => {
   });
 
   return (
-    <>
-      <Header />
+    <div className="layout">
+      <Sidebar projects={sidebarProjects} />
 
-      <main className="project-page">
-        <Link to="/dashboard" className="back-link">
-          ← Back to dashboard
-        </Link>
+      <div className="layout-content">
+        <Header title="Project" />
 
-        {loading && <p>Loading...</p>}
+        <main className="project-page">
+          <Link to="/dashboard" className="back-link">
+            ← Back to dashboard
+          </Link>
 
-        {error && (
-          <div className="project-error">
-            <p>{error}</p>
-            <button onClick={loadProject}>Retry</button>
-          </div>
-        )}
+          {loading && <p>Loading...</p>}
 
-        {project && (
-          <>
-            <h1>{project.name}</h1>
-            <p className="project-description">{project.description}</p>
+          {error && (
+            <div className="project-error">
+              <p>{error}</p>
+              <button onClick={loadProject}>Retry</button>
+            </div>
+          )}
 
-            <TaskForm
-              key={editingTask ? editingTask.id : 'new'}
-              task={editingTask}
-              onSubmit={handleSaveTask}
-              onCancel={() => setEditingTask(null)}
-            />
+          {project && (
+            <>
+              <h1>{project.name}</h1>
+              <p className="project-description">{project.description}</p>
 
-            <div className="filters">
-              <input
-                type="text"
-                placeholder="Search tasks..."
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
+              <TaskForm
+                key={editingTask ? editingTask.id : 'new'}
+                task={editingTask}
+                onSubmit={handleSaveTask}
+                onCancel={() => setEditingTask(null)}
               />
 
-              <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
-                <option value="">All priorities</option>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-              </select>
+              <div className="filters">
+                <input
+                  type="text"
+                  placeholder="Search tasks..."
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
 
-              <select value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)}>
-                <option value="">All assignees</option>
-                {assignees.map((assignee) => (
-                  <option key={assignee} value={assignee}>
-                    {assignee}
-                  </option>
-                ))}
-              </select>
+                <select value={priorityFilter} onChange={(e) => setPriorityFilter(e.target.value)}>
+                  <option value="">All priorities</option>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
 
-              <button type="button" className="btn-secondary" onClick={clearFilters}>
-                Clear filters
-              </button>
-            </div>
+                <select value={assigneeFilter} onChange={(e) => setAssigneeFilter(e.target.value)}>
+                  <option value="">All assignees</option>
+                  {assignees.map((assignee) => (
+                    <option key={assignee} value={assignee}>
+                      {assignee}
+                    </option>
+                  ))}
+                </select>
 
-            <div className="board">
-              {columns.map((column) => {
-                const columnTasks = filteredTasks.filter((task) => task.status === column.status);
+                <button type="button" className="btn-secondary" onClick={clearFilters}>
+                  Clear filters
+                </button>
+              </div>
 
-                return (
-                  <div key={column.status} className="board-column">
-                    <h2>
-                      {column.title} ({columnTasks.length})
-                    </h2>
+              <div className="board">
+                {columns.map((column) => {
+                  const columnTasks = filteredTasks.filter((task) => task.status === column.status);
 
-                    {columnTasks.length === 0 && <p className="empty-column">No tasks</p>}
+                  return (
+                    <div key={column.status} className="board-column">
+                      <h2>
+                        {column.title} ({columnTasks.length})
+                      </h2>
 
-                    {columnTasks.map((task) => (
-                      <TaskCard
-                        key={task.id}
-                        task={task}
-                        highlight={task.id === justDoneId}
-                        onStatusChange={handleStatusChange}
-                        onEdit={setEditingTask}
-                        onDelete={handleDeleteTask}
-                      />
-                    ))}
-                  </div>
-                );
-              })}
-            </div>
-          </>
-        )}
-      </main>
-    </>
+                      {columnTasks.length === 0 && <p className="empty-column">No tasks</p>}
+
+                      {columnTasks.map((task) => (
+                        <TaskCard
+                          key={task.id}
+                          task={task}
+                          highlight={task.id === justDoneId}
+                          onStatusChange={handleStatusChange}
+                          onEdit={setEditingTask}
+                          onDelete={handleDeleteTask}
+                        />
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+            </>
+          )}
+        </main>
+      </div>
+    </div>
   );
 };
 

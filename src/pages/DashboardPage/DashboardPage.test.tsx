@@ -33,14 +33,14 @@ describe('DashboardPage', () => {
   test('shows the projects from the API', async () => {
     render(<App />);
 
-    expect(await screen.findByText('TaskFlow App')).toBeTruthy();
-    expect(screen.getByText('Marketing Site')).toBeTruthy();
+    expect(await screen.findAllByText('TaskFlow App')).toBeTruthy();
+    expect(screen.getAllByText('Marketing Site')).toBeTruthy();
   });
 
   test('shows the stats cards', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findAllByText('TaskFlow App');
 
     expect(screen.getByText('6')).toBeTruthy();
     expect(screen.getByText('33%')).toBeTruthy();
@@ -49,14 +49,26 @@ describe('DashboardPage', () => {
   test('shows the progress of each project', async () => {
     render(<App />);
 
-    expect(await screen.findByText('2 / 5 tasks done (40%)')).toBeTruthy();
-    expect(screen.getByText('0 / 1 tasks done (0%)')).toBeTruthy();
+    expect(await screen.findByText('40% completed · 5 tasks')).toBeTruthy();
+    expect(screen.getByText('0% completed · 1 task')).toBeTruthy();
+  });
+
+  test('the project form is hidden until + New Project is clicked', async () => {
+    render(<App />);
+
+    await screen.findAllByText('TaskFlow App');
+    expect(screen.queryByText('Add project')).toBeNull();
+
+    fireEvent.click(screen.getByText('+ New Project'));
+
+    expect(screen.getByText('Add project')).toBeTruthy();
   });
 
   test('shows an error when the project name is empty', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findAllByText('TaskFlow App');
+    fireEvent.click(screen.getByText('+ New Project'));
     fireEvent.click(screen.getByText('Add project'));
 
     expect(screen.getByText('Project name is required')).toBeTruthy();
@@ -65,17 +77,18 @@ describe('DashboardPage', () => {
   test('adds a new project', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findAllByText('TaskFlow App');
+    fireEvent.click(screen.getByText('+ New Project'));
     fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Mobile App' } });
     fireEvent.click(screen.getByText('Add project'));
 
-    expect(await screen.findByText('Mobile App')).toBeTruthy();
+    expect(await screen.findAllByText('Mobile App')).toBeTruthy();
   });
 
   test('edits a project', async () => {
     render(<App />);
 
-    await screen.findByText('TaskFlow App');
+    await screen.findAllByText('TaskFlow App');
     fireEvent.click(screen.getAllByText('Edit')[0]);
 
     const nameInput = screen.getByLabelText('Name') as HTMLInputElement;
@@ -84,14 +97,14 @@ describe('DashboardPage', () => {
     fireEvent.change(nameInput, { target: { value: 'TaskFlow App v2' } });
     fireEvent.click(screen.getByText('Save changes'));
 
-    expect(await screen.findByText('TaskFlow App v2')).toBeTruthy();
+    expect(await screen.findAllByText('TaskFlow App v2')).toBeTruthy();
   });
 
   test('deletes a project', async () => {
     window.confirm = () => true;
     render(<App />);
 
-    await screen.findByText('Marketing Site');
+    await screen.findAllByText('Marketing Site');
     fireEvent.click(screen.getAllByText('Delete')[1]);
 
     expect(screen.queryByText('Marketing Site')).toBeNull();

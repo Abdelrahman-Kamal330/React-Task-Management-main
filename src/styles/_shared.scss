@@ -1,5 +1,16 @@
 @use './variables' as *;
 
+// Page layout: sidebar on the left, content on the right
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout-content {
+  flex: 1;
+  min-width: 0;
+}
+
 // Buttons and form fields used in the dashboard and the project page
 .dashboard,
 .project-page {

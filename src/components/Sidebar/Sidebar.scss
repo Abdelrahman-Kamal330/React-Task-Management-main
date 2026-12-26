@@ -1,0 +1,52 @@
+@use '../../styles/variables' as *;
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 230px;
+  padding: 20px 14px;
+  background: linear-gradient(180deg, $primary, $purple);
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.sidebar-logo {
+  margin-bottom: 24px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.sidebar-title {
+  margin: 16px 0 6px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.sidebar-link {
+  padding: 8px 10px;
+  border: none;
+  border-radius: $radius;
+  background: transparent;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+// Hide the sidebar on small screens
+@media (max-width: 800px) {
+  .sidebar {
+    display: none;
+  }
+}

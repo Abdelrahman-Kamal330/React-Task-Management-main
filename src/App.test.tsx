@@ -52,7 +52,7 @@ describe('App routes', () => {
     goTo('/dashboard');
     render(<App />);
 
-    expect(screen.getByText('Dashboard')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeTruthy();
   });
 
   test('Logout button on the Dashboard goes back to Login', () => {
@@ -87,6 +87,6 @@ describe('App routes', () => {
     goTo('/some-page-that-does-not-exist');
     render(<App />);
 
-    expect(screen.getByText('Dashboard')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Dashboard' })).toBeTruthy();
   });
 });
