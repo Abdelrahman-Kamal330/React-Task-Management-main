@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
 const goTo = (path: string) => {
@@ -22,28 +22,28 @@ describe('App routes', () => {
     goTo('/login');
     render(<App />);
 
-    expect(screen.getByText('Login')).toBeTruthy();
+    expect(screen.getByText('Sign in to your account')).toBeTruthy();
   });
 
   test('/register shows the Register page', () => {
     goTo('/register');
     render(<App />);
 
-    expect(screen.getByText('Register')).toBeTruthy();
+    expect(screen.getByText('Create your account')).toBeTruthy();
   });
 
   test('/forgot-password shows the Forgot Password page', () => {
     goTo('/forgot-password');
     render(<App />);
 
-    expect(screen.getByText('Forgot Password')).toBeTruthy();
+    expect(screen.getByText('Reset your password')).toBeTruthy();
   });
 
   test('/dashboard redirects to Login when nobody is logged in', () => {
     goTo('/dashboard');
     render(<App />);
 
-    expect(screen.getByText('Login')).toBeTruthy();
+    expect(screen.getByText('Sign in to your account')).toBeTruthy();
     expect(screen.queryByText('Dashboard')).toBeNull();
   });
 
@@ -55,11 +55,22 @@ describe('App routes', () => {
     expect(screen.getByText('Dashboard')).toBeTruthy();
   });
 
+  test('Logout button on the Dashboard goes back to Login', () => {
+    saveTestUser();
+    goTo('/dashboard');
+    render(<App />);
+
+    fireEvent.click(screen.getByText('Logout'));
+
+    expect(screen.getByText('Sign in to your account')).toBeTruthy();
+    expect(localStorage.getItem('tf_token')).toBeNull();
+  });
+
   test('/project/:id redirects to Login when nobody is logged in', () => {
     goTo('/project/proj-001');
     render(<App />);
 
-    expect(screen.getByText('Login')).toBeTruthy();
+    expect(screen.getByText('Sign in to your account')).toBeTruthy();
     expect(screen.queryByText('Project proj-001')).toBeNull();
   });
 
