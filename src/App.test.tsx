@@ -71,15 +71,15 @@ describe('App routes', () => {
     render(<App />);
 
     expect(screen.getByText('Sign in to your account')).toBeTruthy();
-    expect(screen.queryByText('Project proj-001')).toBeNull();
+    expect(screen.queryByText('← Back to dashboard')).toBeNull();
   });
 
-  test('/project/:id shows the Project page with the project id', () => {
+  test('/project/:id shows the Project page', () => {
     saveTestUser();
     goTo('/project/proj-001');
     render(<App />);
 
-    expect(screen.getByText('Project proj-001')).toBeTruthy();
+    expect(screen.getByText('← Back to dashboard')).toBeTruthy();
   });
 
   test('an unknown route goes to the Dashboard', () => {

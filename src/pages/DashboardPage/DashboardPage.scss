@@ -9,43 +9,6 @@
   h1 {
     margin: 0 0 20px;
   }
-
-  button {
-    padding: 8px 16px;
-    border: none;
-    border-radius: $radius;
-    background: $primary;
-    color: #ffffff;
-    font-weight: 600;
-    cursor: pointer;
-
-    &:hover {
-      background: $primary-dark;
-    }
-
-    &:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-  }
-
-  .btn-secondary {
-    border: 1.5px solid $input-border;
-    background: transparent;
-    color: $text;
-
-    &:hover {
-      background: $bg;
-    }
-  }
-
-  .btn-danger {
-    background: $error;
-
-    &:hover {
-      background: $error-dark;
-    }
-  }
 }
 
 // Stats cards
@@ -98,33 +61,10 @@
 
   input,
   textarea {
-    padding: 10px 12px;
     margin-bottom: 16px;
-    border: 1.5px solid $input-border;
-    border-radius: $radius;
-    background: #fafbfc;
-    font-size: 14px;
-    color: $text;
-
-    &:focus {
-      outline: none;
-      border-color: $primary;
-      background: $card;
-    }
-  }
-
-  textarea {
-    min-height: 70px;
-    resize: vertical;
   }
 }
 
-.form-actions {
-  display: flex;
-  gap: 10px;
-}
-
-.form-error,
 .dashboard-error p {
   margin: 0 0 12px;
   color: $error;

@@ -1,0 +1,101 @@
+@use '../../styles/variables' as *;
+
+.task-card {
+  padding: 14px;
+  margin-bottom: 12px;
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 15px;
+  }
+
+  > p {
+    margin: 0 0 10px;
+    color: $muted;
+    font-size: 13px;
+  }
+
+  select {
+    width: 100%;
+    padding: 6px 8px;
+    margin-top: 10px;
+    font-size: 13px;
+  }
+}
+
+// Done tasks have a line through the title
+.task-done h3 {
+  text-decoration: line-through;
+  color: $muted;
+}
+
+// Green flash when a task is moved to Done
+@keyframes flash-green {
+  from {
+    background: $success-light;
+    border-color: $success;
+  }
+
+  to {
+    background: $card;
+    border-color: $border;
+  }
+}
+
+.task-flash {
+  animation: flash-green 1.5s ease-out;
+}
+
+.task-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: $muted;
+}
+
+.priority {
+  padding: 2px 8px;
+  border-radius: 10px;
+  color: #ffffff;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.priority-low {
+  background: $success;
+}
+
+.priority-medium {
+  background: $warning;
+}
+
+.priority-high {
+  background: $purple;
+}
+
+.due-date {
+  color: $text;
+  font-weight: 600;
+}
+
+// Due date that already passed
+.overdue {
+  color: $error;
+  font-weight: 700;
+}
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+
+  button {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
+}
