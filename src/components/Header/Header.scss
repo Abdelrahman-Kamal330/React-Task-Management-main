@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  background: $card;
+  border-bottom: 1px solid $border;
+}
+
+.header-logo {
+  font-size: 22px;
+  font-weight: 700;
+  color: $primary;
+  text-decoration: none;
+}
+
+.header-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+
+  button {
+    padding: 6px 14px;
+    border: 1.5px solid $primary;
+    border-radius: $radius;
+    background: transparent;
+    color: $primary;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary;
+      color: #ffffff;
+    }
+  }
+}
