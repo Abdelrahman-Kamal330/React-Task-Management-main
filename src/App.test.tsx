@@ -66,6 +66,17 @@ describe('App routes', () => {
     expect(localStorage.getItem('tf_token')).toBeNull();
   });
 
+  test('the Dark button in the header switches to the dark theme', () => {
+    saveTestUser();
+    goTo('/dashboard');
+    render(<App />);
+
+    fireEvent.click(screen.getByText('Dark'));
+
+    expect(document.body.classList.contains('dark')).toBe(true);
+    expect(screen.getByText('Light')).toBeTruthy();
+  });
+
   test('/project/:id redirects to Login when nobody is logged in', () => {
     goTo('/project/proj-001');
     render(<App />);

@@ -1,28 +1,32 @@
-// Colors
-$primary: #4f51d8;
-$primary-dark: #3d3fb8;
-$purple: #6d28d9;
-$gray-dark: #4b5563;
-$gray-light: #f1f2f5;
-$gray-light-hover: #e2e4e9;
-$bg: #dcdfe6;
-$card: #ffffff;
-$text: #14172a;
-$muted: #4b5065;
-$border: #dfe1ea;
-$input-border: #a9aebf;
-$error: #d93636;
-$error-light: #fbe4e4;
-$error-light-hover: #f6cfcf;
-$success: #1f9d6b;
-$success-light: #c9efd9;
-$warning: #d98a1c;
-$column-bg: #eceef3;
+// Colors that stay the same in both themes
+$primary: #4f51d8; // indigo
+$primary-dark: #3d3fb8; // dark indigo
+$purple: #6d28d9; // purple
+$error: #d93636; // red
+$success: #1f9d6b; // green
+$warning: #d98a1c; // orange
+
+// Colors that change with the theme (Light / Dark).
+// Their values are in _themes.scss.
+$bg: var(--bg);
+$card: var(--card);
+$text: var(--text);
+$muted: var(--muted);
+$border: var(--border);
+$input-border: var(--input-border);
+$input-bg: var(--input-bg);
+$column-bg: var(--column-bg);
+$gray-dark: var(--gray-dark);
+$gray-light: var(--gray-light);
+$gray-light-hover: var(--gray-light-hover);
+$error-light: var(--error-light);
+$error-light-hover: var(--error-light-hover);
+$success-light: var(--success-light);
 
 // Gradients for the stats cards and the project cards
-$gradient-purple: linear-gradient(135deg, #8b5cf6, #d946ef);
-$gradient-blue: linear-gradient(135deg, #0ea5e9, #6366f1);
-$gradient-green: linear-gradient(135deg, #14b8a6, #22c55e);
-$gradient-orange: linear-gradient(135deg, #f43f5e, #fb923c);
+$gradient-purple: linear-gradient(135deg, #8b5cf6, #d946ef); // purple to pink
+$gradient-blue: linear-gradient(135deg, #0ea5e9, #6366f1); // light blue to indigo
+$gradient-green: linear-gradient(135deg, #14b8a6, #22c55e); // teal to green
+$gradient-orange: linear-gradient(135deg, #f43f5e, #fb923c); // pink red to orange
 
 $radius: 8px;
