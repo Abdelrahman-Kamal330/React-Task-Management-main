@@ -1,7 +1,12 @@
 @use './styles/variables' as *;
+@use './styles/shared';
 @use './pages/AuthPages';
 @use './pages/DashboardPage/DashboardPage';
+@use './pages/ProjectPage/ProjectPage';
 @use './components/Header/Header';
+@use './components/Sidebar/Sidebar';
+@use './components/TaskCard/TaskCard';
+@use './components/TaskForm/TaskForm';
 
 // General
 body {
@@ -12,6 +17,8 @@ body {
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font-family: inherit;
 }

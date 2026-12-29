@@ -141,7 +141,7 @@ const db: Database = {
       description: 'Follow Vite + React template',
       status: 'done',
       priority: 'high',
-      assignee_id: 'seed-001',
+      assignee_id: 'Test User',
       due_date: '2026-04-10',
       created_at: '2026-04-01T10:00:00Z',
       updated_at: '2026-04-10T10:00:00Z',
@@ -153,7 +153,7 @@ const db: Database = {
       description: 'Use AuthPage.css for styling',
       status: 'done',
       priority: 'high',
-      assignee_id: 'seed-001',
+      assignee_id: 'Test User',
       due_date: '2026-04-11',
       created_at: '2026-04-01T11:00:00Z',
       updated_at: '2026-04-11T10:00:00Z',
@@ -165,7 +165,7 @@ const db: Database = {
       description: 'Cards with color tops and progress bars',
       status: 'in_progress',
       priority: 'medium',
-      assignee_id: 'seed-001',
+      assignee_id: 'Test User',
       due_date: '2026-04-14',
       created_at: '2026-04-02T10:00:00Z',
       updated_at: '2026-04-02T10:00:00Z',
@@ -201,12 +201,32 @@ const db: Database = {
       description: 'New hero section',
       status: 'in_progress',
       priority: 'high',
-      assignee_id: 'seed-001',
+      assignee_id: 'Test User',
       due_date: '2026-04-18',
       created_at: '2026-04-02T10:00:00Z',
       updated_at: '2026-04-02T10:00:00Z',
     },
   ],
+};
+
+// Save the database in localStorage, so new users, projects and tasks
+// are still there after a page refresh.
+const DB_KEY = 'tf_db';
+
+const savedDb = localStorage.getItem(DB_KEY);
+if (savedDb) {
+  try {
+    const data = JSON.parse(savedDb) as Database;
+    db.users = data.users;
+    db.projects = data.projects;
+    db.tasks = data.tasks;
+  } catch {
+    // the saved data is broken, so we keep the default data
+  }
+}
+
+const saveDb = () => {
+  localStorage.setItem(DB_KEY, JSON.stringify(db));
 };
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -307,6 +327,7 @@ export const handlers = [
     };
 
     db.users.push(user);
+    saveDb();
 
     const token = makeToken(user.id);
 
@@ -388,6 +409,7 @@ export const handlers = [
     };
 
     db.projects.push(project);
+    saveDb();
 
     return HttpResponse.json(project, { status: 201 });
   }),
@@ -429,6 +451,8 @@ export const handlers = [
       project.description = body.description.trim();
     }
 
+    saveDb();
+
     return HttpResponse.json(project);
   }),
 
@@ -444,6 +468,7 @@ export const handlers = [
 
     db.projects = db.projects.filter((item) => item.id !== id);
     db.tasks = db.tasks.filter((task) => task.project_id !== id);
+    saveDb();
 
     return new HttpResponse(null, { status: 204 });
   }),
@@ -518,6 +543,7 @@ export const handlers = [
       };
 
       db.tasks.push(task);
+      saveDb();
 
       return HttpResponse.json(task, { status: 201 });
     },
@@ -551,6 +577,7 @@ export const handlers = [
     if (body.due_date !== undefined) task.due_date = body.due_date;
 
     task.updated_at = getCurrentDate();
+    saveDb();
 
     return HttpResponse.json(task);
   }),
@@ -568,6 +595,7 @@ export const handlers = [
     if (!project || project.owner_id !== user.id) return forbidden();
 
     db.tasks = db.tasks.filter((item) => item.id !== id);
+    saveDb();
 
     return new HttpResponse(null, { status: 204 });
   }),

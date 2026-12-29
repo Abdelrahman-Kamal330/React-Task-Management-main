@@ -9,11 +9,10 @@
   border-bottom: 1px solid $border;
 }
 
-.header-logo {
+.header-title {
+  margin: 0;
   font-size: 22px;
-  font-weight: 700;
-  color: $primary;
-  text-decoration: none;
+  color: $text;
 }
 
 .header-user {

@@ -1,0 +1,28 @@
+@use '../../styles/variables' as *;
+
+.task-form {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  margin-bottom: 24px;
+  background: $card;
+  border: 1px solid $border;
+  border-radius: $radius;
+
+  h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+  }
+
+  label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  input,
+  textarea,
+  select {
+    margin-bottom: 16px;
+  }
+}

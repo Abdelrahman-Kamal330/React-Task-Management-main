@@ -1,0 +1,78 @@
+@use '../../styles/variables' as *;
+
+// Page
+.project-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+
+  h1 {
+    margin: 12px 0 4px;
+  }
+}
+
+.back-link {
+  color: $primary;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.project-description {
+  margin: 0 0 20px;
+  color: $muted;
+}
+
+.project-error p {
+  color: $error;
+  font-weight: 600;
+}
+
+// Search and filters
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+
+  input {
+    flex: 1;
+    min-width: 200px;
+  }
+}
+
+// Board columns
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.board-column {
+  padding: 12px;
+  background: $column-bg;
+  border-radius: $radius;
+
+  h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+}
+
+.empty-column {
+  margin: 8px 0;
+  color: $muted;
+  font-size: 14px;
+  text-align: center;
+}
+
+// Mobile
+@media (max-width: 800px) {
+  .board {
+    grid-template-columns: 1fr;
+  }
+}

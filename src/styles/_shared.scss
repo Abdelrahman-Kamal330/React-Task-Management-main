@@ -1,0 +1,88 @@
+@use './variables' as *;
+
+// Page layout: sidebar on the left, content on the right
+.layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.layout-content {
+  flex: 1;
+  min-width: 0;
+}
+
+// Buttons and form fields used in the dashboard and the project page
+.dashboard,
+.project-page {
+  button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: $radius;
+    background: $primary;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background: $primary-dark;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+
+  .btn-secondary {
+    border: 1.5px solid $gray-dark;
+    background: $gray-light;
+    color: $gray-dark;
+
+    &:hover {
+      background: $gray-light-hover;
+    }
+  }
+
+  .btn-danger {
+    border: 1.5px solid $error;
+    background: $error-light;
+    color: $error;
+
+    &:hover {
+      background: $error-light-hover;
+    }
+  }
+
+  input,
+  textarea,
+  select {
+    padding: 10px 12px;
+    border: 1.5px solid $input-border;
+    border-radius: $radius;
+    background: #fafbfc;
+    font-size: 14px;
+    color: $text;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      background: $card;
+    }
+  }
+
+  textarea {
+    min-height: 70px;
+    resize: vertical;
+  }
+}
+
+.form-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.form-error {
+  margin: 0 0 12px;
+  color: $error;
+  font-weight: 600;
+}
