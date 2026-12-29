@@ -1,0 +1,35 @@
+// Light theme (the default)
+:root {
+  --bg: #dcdfe6; // light gray
+  --card: #ffffff; // white
+  --text: #14172a; // almost black
+  --muted: #4b5065; // gray
+  --border: #dfe1ea; // light gray
+  --input-border: #a9aebf; // gray
+  --input-bg: #fafbfc; // almost white
+  --column-bg: #eceef3; // very light gray
+  --gray-dark: #4b5563; // dark gray
+  --gray-light: #f1f2f5; // very light gray
+  --gray-light-hover: #e2e4e9; // light gray
+  --error-light: #fbe4e4; // light red
+  --error-light-hover: #f6cfcf; // light red (a bit darker)
+  --success-light: #c9efd9; // light green
+}
+
+// Dark theme: used when the body has the "dark" class
+body.dark {
+  --bg: #0f172a; // dark navy
+  --card: #1e293b; // dark blue gray
+  --text: #e2e8f0; // light gray
+  --muted: #94a3b8; // gray
+  --border: #334155; // dark gray
+  --input-border: #475569; // gray
+  --input-bg: #0f172a; // dark navy
+  --column-bg: #162032; // dark navy
+  --gray-dark: #cbd5e1; // light gray
+  --gray-light: #334155; // dark gray
+  --gray-light-hover: #475569; // gray
+  --error-light: #3b1f24; // dark red
+  --error-light-hover: #4c232a; // dark red (a bit lighter)
+  --success-light: #14532d; // dark green
+}
